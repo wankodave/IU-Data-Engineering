@@ -246,7 +246,7 @@ This demonstrates recovery of a missing record through repeatable batch imports.
 
 
 
-\## 8. Conclusion
+\## 8. Data Persistence Test
 
 
 
@@ -263,4 +263,20 @@ The tests confirm successful ingestion, idempotent reprocessing, and recovery of
 
 
 Further improvements could include automated testing, structured logging, monitoring, and containerization of the Python application.
+
+## Data Persistence and Idempotency Tests
+
+The MongoDB container was restarted to verify data persistence using a Docker volume.
+
+After restarting the container, all 1,565 sensor measurements remained available in the database.
+
+The Python import script was executed again to verify idempotency.
+
+Results:
+- Total CSV rows: 1,565
+- Invalid rows: 0
+- New records: 0
+- Existing records: 1,565
+
+These tests confirm that MongoDB data persists after a container restart and that repeated imports do not create duplicate sensor measurements.
 
