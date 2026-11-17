@@ -30,6 +30,20 @@ The project is developed in two phases:
 
 Each CSV file contains environmental measurements, including temperature, humidity, atmospheric pressure, timestamps, and sensor location information.
 
+### 2.1 Dataset Availability
+
+The environmental measurements used in this project originate from Sensor.Community (https://sensor.community/).
+
+The prototype uses three BME280 sensor CSV files recorded on 11 October 2026:
+
+- `2026-10-11_bme280_sensor_141.csv`
+- `2026-10-11_bme280_sensor_163.csv`
+- `2026-10-11_bme280_sensor_498.csv`
+
+The datasets are not included in the GitHub repository. To reproduce the experiment, obtain the corresponding historical CSV files from the Sensor.Community data archive, if available, and place them in a local `data/` directory at the project root.
+
+The Python importer expects these exact filenames and processes the files using a semicolon delimiter.
+
 ## 3. Technologies
 
 - Python 3.14
@@ -56,6 +70,10 @@ In Phase 2, Docker Compose manages two separate services:
 - **importer:** Python application responsible for processing and importing the sensor measurements.
 
 The importer communicates with MongoDB through the internal Docker network using the service hostname `mongodb`.
+
+The system is designed as a data ingestion component that could support a larger smart city monitoring application. The stored measurements could subsequently be used by dashboards, environmental analytics services, or reporting tools.
+
+These downstream applications are potential extensions and are not implemented in the current prototype.
 
 ## 5. Project Structure
 
@@ -112,11 +130,22 @@ The script connects to the local MongoDB database `smart_city` and stores measur
 
 Phase 2 introduces a Dockerfile and Docker Compose configuration to execute the Python data importer inside a container.
 
+Clone the repository:
+
+```bash
+git clone https://github.com/wankodave/IU-Data-Engineering.git
+cd IU-Data-Engineering
+```
+
+Create the local `data/` directory and place the three required CSV files inside it.
+
 Create a local `.env` file containing:
 
 ```env
 MONGO_PASSWORD=your_secure_password
 ```
+
+Replace `your_secure_password` with a secure password.
 
 Build the Python importer image:
 
@@ -143,6 +172,20 @@ MongoDB stores its data in the named Docker volume `mongo_compose_data`.
 The MongoDB service is exposed locally on port `27018`, while the containers communicate internally through port `27017`.
 
 The CSV files are mounted into the importer container in read-only mode.
+
+### 6.3 Reproducibility Verification
+
+A fresh clone of the GitHub repository was created in a separate test directory to verify the deployment procedure.
+
+The three CSV files were copied into the local `data/` directory because the datasets are excluded from Git tracking.
+
+The Docker Compose configuration was validated, and the MongoDB service was started in the test environment.
+
+The containerized importer successfully processed all 1,565 measurements.
+
+A second execution confirmed that the records were not duplicated.
+
+This test demonstrates that the application can be deployed from a fresh repository clone when the required CSV files, local environment configuration, and Docker Desktop are available.
 
 ## 7. Reliability Testing – Phase 1
 
@@ -289,4 +332,8 @@ During Phase 2, the Python application was containerized and integrated with Mon
 
 The containerized pipeline successfully processed 1,565 measurements and demonstrated correct communication between services, duplicate prevention, and persistent data storage.
 
-Further improvements could include automated unit and integration tests, structured logging, monitoring, and automated deployment workflows.
+A fresh-clone deployment test also demonstrated that the pipeline can be reproduced in a separate environment when the required datasets and configuration are provided.
+
+The system could serve as the data ingestion layer of a larger smart city environmental monitoring platform.
+
+Further improvements could include automated unit and integration tests, structured logging, monitoring, automated deployment workflows, and integration with environmental visualization dashboards.
