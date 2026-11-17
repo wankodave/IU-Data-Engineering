@@ -1,0 +1,28 @@
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: iu-mongodb-compose
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: iuadmin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo_compose_data:/data/db
+
+  importer:
+    build: .
+    depends_on:
+      - mongodb
+    environment:
+      MONGO_HOST: mongodb
+      MONGO_PASSWORD: ${MONGO_PASSWORD}
+    volumes:
+      - ./data:/app/data:ro
+    profiles:
+      - import
+
+volumes:
+  mongo_compose_data:

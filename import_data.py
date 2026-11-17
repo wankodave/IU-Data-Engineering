@@ -1,5 +1,5 @@
 
-
+import os
 import csv
 from pathlib import Path
 from datetime import datetime, timezone
@@ -29,12 +29,17 @@ BATCH_SIZE = 100
 # 2. MongoDB connection
 # -----------------------------------
 
-password = getpass("Enter MongoDB password: ")
+password = os.getenv("MONGO_PASSWORD")
+
+if not password:
+    password = getpass("Enter MongoDB password: ")
+
+mongo_host = os.getenv("MONGO_HOST", "127.0.0.1")
 
 mongo_uri = (
     "mongodb://iuadmin:"
     + quote_plus(password)
-    + "@127.0.0.1:27017/?authSource=admin"
+    + f"@{mongo_host}:27017/?authSource=admin"
 )
 
 client = MongoClient(
