@@ -1,4 +1,4 @@
-# Smart City Environmental Monitoring – Data Engineering Project
+# EcoPulse Frankfurt (EPF-001) - Smart City Environmental Monitoring
 
 **Student:** Pedol Dave Wanko Tegantchouang  
 **Matriculation Number:** UPS10813922  
@@ -6,16 +6,67 @@
 
 ## 1. Project Overview
 
-This project develops a batch data processing pipeline for environmental sensor measurements collected from Sensor.Community.
+EcoPulse Frankfurt (EPF-001) is a fictional municipal environmental monitoring project designed to support sustainable urban planning in Frankfurt am Main, Germany.
+
+The project develops a reliable and portable batch data processing pipeline for environmental sensor measurements collected from Sensor.Community.
 
 The objective is to import, validate, transform, and store environmental data reliably in MongoDB.
 
 The prototype processes measurements from three BME280 sensors recorded on 11 October 2026.
 
-The project is developed in two phases:
+The technical implementation has been developed in two phases:
 
 - **Phase 1:** Implementation and reliability testing of a Python-based data ingestion pipeline using MongoDB.
 - **Phase 2:** Containerization of the Python application and orchestration of the data pipeline using Docker Compose.
+
+### 1.1 Municipal Scenario
+
+The fictional municipal environmental department of Frankfurt aims to establish a reliable environmental monitoring platform to support urban planning and environmental decision-making.
+
+The department requires historical measurements of temperature, humidity, and atmospheric pressure to identify environmental trends, compare different periods, and support future sustainability initiatives.
+
+EcoPulse Frankfurt provides the data ingestion and storage layer of this proposed platform.
+
+Frankfurt represents a fictional deployment scenario. The prototype datasets are not necessarily collected in Frankfurt.
+
+### 1.2 Stakeholders and Expectations
+
+Different stakeholders interact with the proposed system and have different expectations regarding reliability, completeness, accessibility, and reproducibility.
+
+| Stakeholder | Roles and Responsibilities | Expectations |
+|---|---|---|
+| Municipal planners | Analyze historical environmental trends, compare seasonal variations, and support urban planning decisions. | Complete and accessible historical measurements with a proposed five-year data retention period. |
+| Data analysts | Retrieve environmental measurements, perform statistical analyses, and generate reports. | Accurate measurements, consistent data formats, reproducible processing, and no duplicate records. |
+| System operators | Execute batch imports, monitor import summaries and errors, maintain Docker containers, and recover missing measurements. | Reliable deployment, identifiable processing errors, persistent storage, and repeatable recovery procedures. |
+| Application developers | Integrate stored environmental measurements into future dashboards, APIs, and alerting systems. | Consistent document structures, reliable data access, and extensibility for additional sensor types and attributes. |
+
+### 1.3 Business Requirements and Success Criteria
+
+The system is designed to address the following business and technical requirements:
+
+- **Data completeness:** All valid measurements from the input datasets must be successfully stored in MongoDB.
+- **Data accuracy:** Timestamps and numerical measurements must be validated and transformed into appropriate data types.
+- **Duplicate prevention:** Repeated execution of the importer must not create duplicate measurements.
+- **Reproducibility:** Processing the same input datasets repeatedly must produce the same logical database content.
+- **Data persistence:** Stored measurements must remain available after restarting the MongoDB container.
+- **Recoverability:** Missing measurements must be recoverable by reprocessing the original datasets.
+- **Portability:** The application must be deployable using Docker Compose when the required datasets and environment configuration are provided.
+- **Extensibility:** The database must accommodate additional sensor types and environmental attributes.
+- **Historical data retention:** Municipal planners require a proposed minimum retention period of five years.
+
+For the current prototype, successful implementation is demonstrated by:
+
+- Successful ingestion of all 1,565 valid measurements.
+- Zero duplicate records after repeated imports.
+- Successful recovery of a deliberately deleted measurement.
+- Preservation of all measurements after restarting MongoDB.
+- Successful deployment from a fresh repository clone with the required datasets and configuration.
+
+Missing valid records, duplicate measurements, failed recovery, or unexpected data loss are considered indicators of system failure.
+
+The five-year retention period is a proposed business requirement and has not been validated through long-term testing.
+
+Dashboards, APIs, automated alerts, advanced monitoring, and large-scale distributed deployment remain potential future extensions.
 
 ## 2. Dataset
 
